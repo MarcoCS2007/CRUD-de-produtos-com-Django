@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Categoria: {{ categoria.nome }}{% endblock %}
+
+{% block content %}
+<h2>{{ categoria.nome }}</h2>
+<p><strong>ID:</strong> {{ categoria.id }}</p>
+<p><strong>Ativa:</strong> {% if categoria.ativa %}Sim{% else %}Não{% endif %}</p>
+{% if categoria.descricao %}
+    <p><strong>Descrição:</strong> {{ categoria.descricao }}</p>
+{% endif %}
+<p>
+    <a href="{% url 'categoria:editar_categoria' categoria.id %}">Editar</a>
+    &nbsp;|&nbsp;
+    <a href="{% url 'categoria:deletar_categoria' categoria.id %}">Deletar</a>
+    &nbsp;|&nbsp;
+    <a href="{% url 'categoria:listar_categoria' %}">Listar categorias</a>
+    &nbsp;|&nbsp;
+    <a href="{% url 'categoria:home_categoria' %}">Gerenciamento</a>
+</p>
+{% endblock %}

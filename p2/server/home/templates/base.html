@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Meu Site Django{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <header>
+        <h1><a href="{% url 'home:home' %}">Meu Site</a></h1>
+        {% block navbar %}
+        <!-- Adicione navegação aqui -->
+        {% endblock %}
+    </header>
+    <main>
+        {% block content %}
+        <!-- Conteúdo principal será inserido aqui -->
+        {% endblock %}
+    </main>
+    <footer>
+        <p>&copy; {{ year|default:2024 }} Meu Site Django</p>
+    </footer>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

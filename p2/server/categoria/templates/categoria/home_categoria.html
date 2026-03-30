@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Categorias{% endblock %}
+
+{% block content %}
+<h2>Categorias</h2>
+
+<nav class="atalhos-categoria" aria-label="Atalhos">
+    <ul>
+        <li><a href="{% url 'categoria:listar_categoria' %}">Listar categorias</a></li>
+        <li><a href="{% url 'categoria:criar_categoria' %}">Criar categoria</a></li>
+    </ul>
+</nav>
+
+<section aria-labelledby="ultimas-categorias-titulo">
+    <h3 id="ultimas-categorias-titulo">Últimas 10 categorias cadastradas</h3>
+    {% if ultimas_categorias %}
+        <ol>
+            {% for categoria in ultimas_categorias %}
+                <li>
+                    <strong>{{ categoria.nome }}</strong> (ID: {{ categoria.id }})
+                    - <a href="{% url 'categoria:detalhar_categoria' categoria.id %}">Detalhar</a>
+                    - <a href="{% url 'categoria:editar_categoria' categoria.id %}">Editar</a>
+                    - <a href="{% url 'categoria:deletar_categoria' categoria.id %}">Deletar</a>
+                </li>
+            {% endfor %}
+        </ol>
+    {% else %}
+        <p>Nenhuma categoria cadastrada ainda.</p>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {% if produto %}
+        Editar Produto
+    {% else %}
+        Criar Produto
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+    <h2>
+        {% if produto %}
+            Editar Produto
+        {% else %}
+            Criar Produto
+        {% endif %}
+    </h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">
+            {% if produto %}
+                Salvar Alterações
+            {% else %}
+                Criar
+            {% endif %}
+        </button>
+        <a href="{% url 'produto:home_produto' %}">Cancelar</a>
+    </form>
+{% endblock %}

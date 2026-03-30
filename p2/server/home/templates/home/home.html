@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block title %}menu inicial{% endblock %}
+
+{% block content %}
+    <h2>escolha uma opção</h2>
+    <ul>
+        <li><a href="{% url 'produto:home_produto' %}">Produtos</a></li>
+        <li><a href="{% url 'categoria:home_categoria' %}">Categorias</a></li>
+    </ul>
+{% endblock %}

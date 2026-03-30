@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {% if categoria %}
+        Editar Categoria
+    {% else %}
+        Criar Categoria
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+    <h2>
+        {% if categoria %}
+            Editar Categoria
+        {% else %}
+            Criar Categoria
+        {% endif %}
+    </h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">
+            {% if categoria %}
+                Salvar Alterações
+            {% else %}
+                Criar
+            {% endif %}
+        </button>
+        <a href="{% url 'categoria:home_categoria' %}">Cancelar</a>
+    </form>
+{% endblock %}

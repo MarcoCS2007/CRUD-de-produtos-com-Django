@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Listar produtos{% endblock %}
+
+{% block content %}
+<h2>Produtos cadastrados</h2>
+
+<p>
+    <a href="{% url 'produto:criar' %}">Criar produto</a>
+    &nbsp;|&nbsp;
+    <a href="{% url 'produto:home_produto' %}">Voltar para o gerenciamento</a>
+</p>
+
+{% if produtos %}
+    <ul>
+        {% for produto in produtos %}
+            <li>
+                <strong>{{ produto.nome }}</strong> (ID: {{ produto.id }})
+                - <a href="{% url 'produto:detalhar' produto.id %}">Detalhar</a>
+                - <a href="{% url 'produto:editar' produto.id %}">Editar</a>
+                - <a href="{% url 'produto:deletar' produto.id %}">Deletar</a>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>Nenhum produto cadastrado ainda.</p>
+{% endif %}
+{% endblock %}

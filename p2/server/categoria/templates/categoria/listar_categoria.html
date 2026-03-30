@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Listar categorias{% endblock %}
+
+{% block content %}
+<h2>Categorias cadastradas</h2>
+
+<p>
+    <a href="{% url 'categoria:criar_categoria' %}">Criar categoria</a>
+    &nbsp;|&nbsp;
+    <a href="{% url 'categoria:home_categoria' %}">Voltar para o gerenciamento</a>
+</p>
+
+{% if categorias %}
+    <ul>
+        {% for categoria in categorias %}
+            <li>
+                <strong>{{ categoria.nome }}</strong> (ID: {{ categoria.id }})
+                - <a href="{% url 'categoria:detalhar_categoria' categoria.id %}">Detalhar</a>
+                - <a href="{% url 'categoria:editar_categoria' categoria.id %}">Editar</a>
+                - <a href="{% url 'categoria:deletar_categoria' categoria.id %}">Deletar</a>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>Nenhuma categoria cadastrada ainda.</p>
+{% endif %}
+{% endblock %}

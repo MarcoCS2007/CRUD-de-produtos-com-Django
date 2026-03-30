@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Confirmar exclusão{% endblock %}
+
+{% block content %}
+<h2>Excluir produto</h2>
+<p>Tem certeza que deseja excluir o produto <strong>{{ produto.nome }}</strong> (ID: {{ produto.id }})?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" name="acao" value="deletar">Deletar</button>
+    <button type="submit" name="acao" value="manter">Manter produto</button>
+</form>
+<p><a href="{% url 'produto:home_produto' %}">Voltar para início</a></p>
+{% endblock %}

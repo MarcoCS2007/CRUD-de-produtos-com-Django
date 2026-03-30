@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Confirmar exclusão{% endblock %}
+
+{% block content %}
+<h2>Excluir categoria</h2>
+<p>Tem certeza que deseja excluir a categoria <strong>{{ categoria.nome }}</strong> (ID: {{ categoria.id }})?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" name="acao" value="deletar">Deletar</button>
+    <button type="submit" name="acao" value="manter">Manter categoria</button>
+</form>
+<p><a href="{% url 'categoria:home_categoria' %}">Voltar para início</a></p>
+{% endblock %}
